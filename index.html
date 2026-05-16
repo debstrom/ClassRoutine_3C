@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Class Routine — CSE Section 3C</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0714;
+    --bg-card: #10102a;
+    --bg-row: #13132e;
+    --bg-row-hover: #1a1a3a;
+    --accent-purple: #7c3aed;
+    --accent-violet: #a855f7;
+    --accent-pink: #ec4899;
+    --accent-cyan: #22d3ee;
+    --accent-green: #10b981;
+    --accent-orange: #f97316;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-dim: #64748b;
+    --border-subtle: rgba(124, 58, 237, 0.2);
+    --border-glow: rgba(124, 58, 237, 0.5);
+    --tag-3c-bg: rgba(139, 92, 246, 0.25);
+    --tag-3c-border: rgba(139, 92, 246, 0.6);
+    --tag-3c1-bg: rgba(236, 72, 153, 0.2);
+    --tag-3c1-border: rgba(236, 72, 153, 0.6);
+    --tag-3c2-bg: rgba(34, 211, 238, 0.15);
+    --tag-3c2-border: rgba(34, 211, 238, 0.5);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 50%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 25% 35%, rgba(124,58,237,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 65% 65%, rgba(168,85,247,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(124,58,237,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 80% 90%, rgba(168,85,247,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 50% 50%, rgba(10,7,20,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .header h1 .white { color: #fff; }
+  .header h1 .purple { color: var(--accent-violet); }
+
+  .header-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+    margin: 12px auto;
+  }
+
+  .header-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-violet);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    box-shadow: 0 0 8px var(--accent-violet);
+  }
+
+  .header-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  .header-sub span { color: var(--accent-violet); }
+
+  /* Day Section */
+  .day-section {
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .day-section:nth-child(2) { animation-delay: 0.1s; }
+  .day-section:nth-child(3) { animation-delay: 0.2s; }
+  .day-section:nth-child(4) { animation-delay: 0.3s; }
+  .day-section:nth-child(5) { animation-delay: 0.4s; }
+
+  .day-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 18px 7px 12px;
+    background: rgba(124, 58, 237, 0.15);
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #fff;
+  }
+
+  .day-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-pink);
+    box-shadow: 0 0 6px var(--accent-pink);
+    flex-shrink: 0;
+  }
+
+  /* Table */
+  .table-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: rgba(124, 58, 237, 0.08);
+  }
+
+  thead th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+    background: var(--bg-row);
+    transition: background 0.2s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-row-hover); }
+
+  tbody td {
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    vertical-align: middle;
+  }
+
+  .td-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-cyan);
+    white-space: nowrap;
+    width: 160px;
+  }
+
+  .td-course {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .td-code {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .td-teacher {
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .td-room {
+    text-align: right;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(124, 58, 237, 0.18);
+    border-radius: 4px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  /* Section tags */
+  .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .tag-3c {
+    background: var(--tag-3c-bg);
+    border: 1px solid var(--tag-3c-border);
+    color: #c4b5fd;
+  }
+
+  .tag-3c1 {
+    background: var(--tag-3c1-bg);
+    border: 1px solid var(--tag-3c1-border);
+    color: #f9a8d4;
+  }
+
+  .tag-3c2 {
+    background: var(--tag-3c2-bg);
+    border: 1px solid var(--tag-3c2-border);
+    color: #67e8f9;
+  }
+
+  .tag-3c1-3c2 {
+    background: linear-gradient(90deg, var(--tag-3c1-bg), var(--tag-3c2-bg));
+    border: 1px solid rgba(200,100,200,0.4);
+    color: #e2c5f5;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    animation: fadeUp 0.6s ease 0.5s both;
+  }
+
+  .footer span { color: var(--accent-violet); }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .header-sub { font-size: 9px; letter-spacing: 0.12em; }
+    thead th, tbody td { padding: 9px 10px; }
+    .td-time { font-size: 10px; }
+    .td-course { font-size: 13px; }
+    .td-room { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <h1>
+      <span class="white">WEEKLY </span><span class="purple">CLASS </span><span class="white">ROUTINE</span>
+    </h1>
+    <div class="header-dot"></div>
+    <div class="header-divider"></div>
+    <p class="header-sub">CSE — SECTION 3C &nbsp;·&nbsp; <span>DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</span></p>
+  </header>
+
+  <!-- SUNDAY -->
+  <section class="day-section">
+    <div class="day-label"><span class="day-dot"></span>SUNDAY</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Course</th>
+            <th>Code</th>
+            <th>Teacher</th>
+            <th>Room</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-time">08:00 – 10:00 AM</td>
+            <td><div class="td-course">DLD Lab <span class="tag tag-3c1">3C1</span></div></td>
+            <td class="td-code">CSE0611216</td>
+            <td class="td-teacher">NJM</td>
+            <td><div class="td-room">R-504</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">10:01 – 11:00 AM</td>
+            <td><div class="td-course">DSA-I <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">CSE0613211</td>
+            <td class="td-teacher">MI</td>
+            <td><div class="td-room">R-412</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">11:01 AM – 01:00 PM</td>
+            <td><div class="td-course">EDC Lab <span class="tag tag-3c2">3C2</span></div></td>
+            <td class="td-code">EEE8714212</td>
+            <td class="td-teacher">AASC</td>
+            <td><div class="td-room">R-406</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">12:01 – 02:00 PM</td>
+            <td><div class="td-course">EDC Lab <span class="tag tag-3c1">3C1</span></div></td>
+            <td class="td-code">EEE8714212</td>
+            <td class="td-teacher">MDF</td>
+            <td><div class="td-room">R-503</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">02:01 – 03:00 PM</td>
+            <td><div class="td-course">EDC <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">EEE8714211</td>
+            <td class="td-teacher">AASC</td>
+            <td><div class="td-room">R-412</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">03:01 – 04:00 PM</td>
+            <td><div class="td-course">DLD <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">CSE0611215</td>
+            <td class="td-teacher">FUZ</td>
+            <td><div class="td-room">R-204</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MONDAY -->
+  <section class="day-section">
+    <div class="day-label"><span class="day-dot"></span>MONDAY</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Course</th>
+            <th>Code</th>
+            <th>Teacher</th>
+            <th>Room</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-time">08:00 – 10:00 AM</td>
+            <td><div class="td-course">DBMS <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">CSE0612215</td>
+            <td class="td-teacher">SAU</td>
+            <td><div class="td-room">R-412</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">10:01 – 12:00 PM</td>
+            <td><div class="td-course">DSA-I <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">CSE0613211</td>
+            <td class="td-teacher">MI</td>
+            <td><div class="td-room">R-412</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">12:01 – 01:00 PM</td>
+            <td><div class="td-course">Math <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">MATH0541211</td>
+            <td class="td-teacher">TTC</td>
+            <td><div class="td-room">R-412</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">02:01 – 03:00 PM</td>
+            <td><div class="td-course">DLD <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">CSE0611215</td>
+            <td class="td-teacher">FUZ</td>
+            <td><div class="td-room">R-413</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TUESDAY -->
+  <section class="day-section">
+    <div class="day-label"><span class="day-dot"></span>TUESDAY</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Course</th>
+            <th>Code</th>
+            <th>Teacher</th>
+            <th>Room</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-time">08:00 – 09:00 AM</td>
+            <td><div class="td-course">DBMS <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">CSE0612215</td>
+            <td class="td-teacher">SAU</td>
+            <td><div class="td-room">R-203</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">09:01 – 11:00 AM</td>
+            <td><div class="td-course">DLD Lab <span class="tag tag-3c2">3C2</span></div></td>
+            <td class="td-code">CSE0611216</td>
+            <td class="td-teacher">TAS</td>
+            <td><div class="td-room">R-504</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">11:01 AM – 12:00 PM</td>
+            <td><div class="td-course">DLD <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">CSE0611215</td>
+            <td class="td-teacher">FUZ</td>
+            <td><div class="td-room">R-204</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">01:01 – 03:00 PM</td>
+            <td><div class="td-course">EDC <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">EEE8714211</td>
+            <td class="td-teacher">AASC</td>
+            <td><div class="td-room">R-204</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- THURSDAY -->
+  <section class="day-section">
+    <div class="day-label"><span class="day-dot"></span>THURSDAY</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Course</th>
+            <th>Code</th>
+            <th>Teacher</th>
+            <th>Room</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-time">08:00 – 11:00 AM</td>
+            <td><div class="td-course">DSA Lab <span class="tag tag-3c1-3c2">3C1 &amp; 3C2</span></div></td>
+            <td class="td-code">CSE0613212</td>
+            <td class="td-teacher">MAKCA / SRN</td>
+            <td><div class="td-room">R-506</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">11:01 AM – 02:00 PM</td>
+            <td><div class="td-course">DBMS Lab <span class="tag tag-3c1-3c2">3C1 &amp; 3C2</span></div></td>
+            <td class="td-code">CSE0612216</td>
+            <td class="td-teacher">TAS / MDY</td>
+            <td><div class="td-room">R-506</div></td>
+          </tr>
+          <tr>
+            <td class="td-time">02:01 – 04:00 PM</td>
+            <td><div class="td-course">Math <span class="tag tag-3c">3C</span></div></td>
+            <td class="td-code">MATH0541211</td>
+            <td class="td-teacher">TTC</td>
+            <td><div class="td-room">R-510</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Department of Computer Science &amp; Engineering &nbsp;·&nbsp; <span>CSE Section 3C</span><br><br>
+    Design by <span>DEBSTROM</span>
+  </footer>
+
+</div>
+</body>
+</html>
